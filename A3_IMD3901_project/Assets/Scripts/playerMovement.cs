@@ -1,7 +1,9 @@
-using System.Globalization;
+using System.Linq;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Unity.Netcode;
+using UnityEngine.Rendering.Universal;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class playerMovement: NetworkBehaviour
 {
@@ -23,7 +25,14 @@ public class playerMovement: NetworkBehaviour
     {
         if (!IsOwner)
         {
-            playerCamera.enabled = false;
+            //turning off all camera components, without turning off the gameobject as things are parented to it
+            playerCamera.gameObject.GetComponent<Camera>().enabled = false;
+            playerCamera.gameObject.GetComponent<AudioListener>().enabled = false;
+            playerCamera.gameObject.GetComponent<UniversalAdditionalCameraData>().enabled = false;
+        }
+        else
+        {
+            rb = GetComponent<Rigidbody>();
         }
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -39,14 +48,14 @@ public class playerMovement: NetworkBehaviour
             return;
         }
 
-        groundedPlayer = controller.isGrounded;
+        //groundedPlayer = controller.isGrounded;
 
-        if (groundedPlayer)
-        {
-            // Slight downward velocity to keep grounded stable
-            if (playerGravity.y < -2f)
-                playerGravity.y = -2f;
-        }
+        //if (groundedPlayer)
+        //{
+        //    // Slight downward velocity to keep grounded stable
+        //    if (playerGravity.y < -2f)
+        //        playerGravity.y = -2f;
+        //}
 
         Vector2 moveInput = Keyboard.current != null ? new Vector2
             (
@@ -73,12 +82,12 @@ public class playerMovement: NetworkBehaviour
         cameraTransform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
 
-        //jumping
-        // referenced https://docs.unity3d.com/ScriptReference/CharacterController.Move.html 
-        if (Keyboard.current.spaceKey.isPressed && groundedPlayer)
-        {
-            //Debug.Log("jumping");
-            playerGravity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
-        }
+        ////jumping
+        //// referenced https://docs.unity3d.com/ScriptReference/CharacterController.Move.html 
+        //if (Keyboard.current.spaceKey.isPressed && groundedPlayer)
+        //{
+        //    //Debug.Log("jumping");
+        //    playerGravity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
+        //}
     }
 }
