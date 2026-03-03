@@ -17,10 +17,10 @@ public class playerMovement: NetworkBehaviour
     public Camera playerCamera;
 
     float xRotation = 0f;
-    private Rigidbody rb;
+   // private Rigidbody rb;
     private Vector3 playerGravity;
 
-    private bool groundedPlayer = true;
+    //private bool groundedPlayer = true;
     public override void OnNetworkSpawn()
     {
         if (!IsOwner)
@@ -32,7 +32,7 @@ public class playerMovement: NetworkBehaviour
         }
         else
         {
-            rb = GetComponent<Rigidbody>();
+           // rb = GetComponent<Rigidbody>();
         }
 
         Cursor.lockState = CursorLockMode.Locked;
