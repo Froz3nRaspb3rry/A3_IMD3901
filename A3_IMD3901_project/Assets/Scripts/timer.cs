@@ -9,27 +9,36 @@ public class timer : MonoBehaviour
     float currentTime;
     [SerializeField] int startTime; //minute
     [SerializeField] TMP_Text textHUD;
+    public bool resetTime = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentTime = startTime;
+        Reset();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (timerBool.timerOn == true)
+        if (timerBool.timerOn == true) //checking if timer has been switched on
         {
             currentTime = currentTime - Time.deltaTime; 
-            if (currentTime <= 0)
+            if (currentTime <= 0) //if time has reached 0, stop so it doesnt go in to negatives and reset
             {
                 timerBool.timerOn = false;
-                currentTime = startTime;
+                Reset();
+            }
+            if (resetTime == true) //for when buttons are hit, resset time
+            {
+                Reset();
+                resetTime = false;
             }
         }
         TimeSpan time = TimeSpan.FromSeconds(currentTime);
         textHUD.text = time.Minutes.ToString() + ":" + time.Seconds.ToString();
 
+    }
+
+    public void Reset()
+    {
+        currentTime = startTime;
     }
 }
